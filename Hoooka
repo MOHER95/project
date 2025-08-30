@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HOOOKA — премиальная кальянная</title>
+  <meta name="description" content="HOOOKA — премиальная кальянная: авторские миксы, живая музыка по выходным, кухня, акции. Забронируйте стол за 20 секунд." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --brand:#FF6A13; --ink:#0B0B0F; --muted:#9AA2B1; --card:#121319; }
+    html { scroll-behavior:smooth; }
+    body { font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans"; }
+    .serif { font-family: "Cormorant Garamond", serif; }
+    .glass { backdrop-filter: blur(12px); background: color-mix(in srgb, #0b0b0f 70%, transparent); }
+    .hero-gradient { background: radial-gradient(60% 60% at 50% 40%, rgba(255,106,19,.18), transparent 60%), radial-gradient(40% 40% at 70% 20%, rgba(255,255,255,.06), transparent 60%); }
+    .tag { border:1px solid rgba(255,255,255,.12); }
+    .card { background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08) }
+    .logo-shine { filter: drop-shadow(0 6px 20px rgba(255,106,19,.35)); }
+
+    /* Full-page section snapping (Apple/Asus vibe) */
+    .snap { scroll-snap-type: y mandatory; }
+    section.snap-item { scroll-snap-align: start; min-height: 100svh; display:flex; align-items:center; }
+
+    /* Reveal animations */
+    .reveal { opacity:0; transform: translateY(24px) scale(.98); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in-view { opacity:1; transform: translateY(0) scale(1); }
+
+    /* Ripple click */
+    .ripple { position:relative; overflow:hidden; }
+    .ripple:after { content:""; position:absolute; inset:auto; width:0; height:0; border-radius:999px; background:rgba(255,255,255,.35); transform:translate(-50%,-50%); pointer-events:none; opacity:0; }
+    .ripple.active:after { animation:ripple .6s ease; }
+    @keyframes ripple { 0%{ opacity:.7; width:0; height:0;} 100%{ opacity:0; width:360px; height:360px;} }
+
+    /* Floating ember (theme companion) */
+    #ember { position: fixed; top: 50%; left: 50%; width: 14px; height: 14px; border-radius: 999px; background: radial-gradient(circle, #FFB37F 0%, #FF6A13 60%, rgba(255,106,19,0) 70%); box-shadow: 0 0 24px rgba(255,106,19,.6), 0 0 60px rgba(255,106,19,.35); mix-blend-mode: screen; pointer-events:none; z-index:60; opacity:.75; }
+    @media (max-width: 768px){ #ember { opacity:.45; } }
+
+    .modal-open { overflow: hidden; }
+
+    /* Horizontal gallery (less clutter) */
+    .h-scroll { scroll-snap-type: x mandatory; }
+    .h-card { scroll-snap-align: start; }
+  </style>
+</head>
+<body class="bg-[#0B0B0F] text-white selection:bg-[color:var(--brand)]/40 snap">
+  <div id="ember"></div>
+  <!-- Sticky top nav -->
+  <header class="fixed inset-x-0 top-0 z-50">
+    <div class="mx-auto max-w-7xl px-4">
+      <nav class="mt-4 flex items-center justify-between rounded-2xl border border-white/10 bg-[#0E0F14]/80 px-4 py-3 glass">
+        <a href="#top" class="flex items-center gap-3">
+          <svg class="h-8 w-8 logo-shine" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="g" x1="0" x2="1">
+                <stop offset="0" stop-color="#FF6A13"/>
+                <stop offset="1" stop-color="#FFB37F"/>
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="30" fill="#15161B" stroke="url(#g)" stroke-width="2"/>
+            <path d="M20 44c10-2 14-9 14-16 0-7-4-12-14-14 8-2 24 2 24 14s-16 16-24 16z" fill="url(#g)"/>
+          </svg>
+          <span class="serif text-2xl leading-none">HOOOKA</span>
+        </a>
+        <div class="hidden gap-6 md:flex">
+          <a href="#menu" class="hover:text-[color:var(--brand)]">Миксы</a>
+          <a href="#events" class="hover:text-[color:var(--brand)]">Мероприятия</a>
+          <a href="#gallery" class="hover:text-[color:var(--brand)]">Галерея</a>
+          <a href="#about" class="hover:text-[color:var(--brand)]">О нас</a>
+          <a href="#contact" class="hover:text-[color:var(--brand)]">Контакты</a>
+        </div>
+        <a href="#booking" class="rounded-xl bg-[color:var(--brand)] px-4 py-2 font-semibold text-ink hover:opacity-90 ripple">Бронь</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Floating reserve bar on mobile -->
+  <a href="#booking" class="fixed inset-x-4 bottom-4 z-40 flex items-center justify-center gap-2 rounded-2xl bg-[color:var(--brand)] py-3 text-ink shadow-xl md:hidden ripple">
+    <span class="font-semibold">Забронировать</span>
+  </a>
+
+  <!-- Hero -->
+  <section id="top" class="relative pt-28 snap-item">
+    <div class="absolute inset-0 hero-gradient"></div>
+    <div class="mx-auto max-w-7xl px-4">
+      <div class="grid items-center gap-12 md:grid-cols-2 reveal">
+        <div class="relative z-10">
+          <h1 class="serif text-5xl leading-tight md:text-6xl">Премиальная кальянная с душой</h1>
+          <p class="mt-5 max-w-xl text-lg text-[color:var(--muted)]">Авторские миксы, тихий уют среди недели и живые выступления по выходным. Бронь за 20 секунд — без звонка.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <span class="tag rounded-full px-3 py-1 text-sm text-white/80">DarkSide / MustHave / Tangiers</span>
+            <span class="tag rounded-full px-3 py-1 text-sm text-white/80">PlayStation & настолки</span>
+            <span class="tag rounded-full px-3 py-1 text-sm text-white/80">Авторская кухня</span>
+          </div>
+          <div class="mt-10 flex gap-4">
+            <a href="#booking" class="rounded-xl bg-[color:var(--brand)] px-6 py-3 font-semibold text-ink hover:opacity-90 ripple">Забронировать стол</a>
+            <a href="#menu" class="rounded-xl border border-white/15 px-6 py-3 font-semibold hover:bg-white/5 ripple">Посмотреть меню</a>
+          </div>
+        </div>
+        <div class="relative">
+          <div class="card relative aspect-[4/3] w-full overflow-hidden rounded-3xl">
+            <!-- Hero image -->
+            <img src="https://images.unsplash.com/photo-1603398749948-07c5d9983b31?q=80&w=1600&auto=format&fit=crop" alt="Hookah lounge mood" class="h-full w-full object-cover will-change-transform" data-parallax="0.15" />
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-black/40 via-black/10 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 flex items-center gap-3 rounded-xl bg-black/50 px-4 py-2 text-sm">
+              <span class="inline-block h-2 w-2 animate-pulse rounded-full bg-[color:var(--brand)]"></span>
+              Сегодня: живая музыка в 21:00
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Highlights (condensed) -->
+  <section class="mx-auto max-w-7xl px-4 snap-item">
+    <div class="grid gap-4 md:grid-cols-3 reveal">
+      <div class="card rounded-2xl p-6">
+        <h3 class="serif text-2xl">Авторские миксы</h3>
+        <p class="mt-2 text-[color:var(--muted)]">40+ вкусов и 12 фирменных сочетаний — от классики до смелых.</p>
+      </div>
+      <div class="card rounded-2xl p-6">
+        <h3 class="serif text-2xl">Кухня & бар</h3>
+        <p class="mt-2 text-[color:var(--muted)]">Закуски, десерты и безалкогольные коктейли для идеального вечера.</p>
+      </div>
+      <div class="card rounded-2xl p-6">
+        <h3 class="serиф text-2xl">Ивенты по выходным</h3>
+        <p class="mt-2 text-[color:var(--muted)]">DJ, акустика, FIFA — следите за афишей.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu / Builder -->
+  <section id="menu" class="mx-auto max-w-7xl px-4 snap-item">
+    <div class="md:flex md:items-end md:justify-between reveal">
+      <h2 class="serif text-4xl">Меню и миксы</h2>
+      <p class="mt-3 max-w-2xl text-[color:var(--muted)] md:mt-0">Соберите свой вкус и узнайте крепость и стоимость. Готово? Бронируйте.</p>
+    </div>
+
+    <div class="mt-8 grid gap-6 md:grid-cols-2 reveal">
+      <div class="grid gap-4 sm:grid-cols-2">
+        <!-- Presets -->
+        <article class="card rounded-2xl p-5"><h3 class="font-semibold">Citrus Breeze</h3><p class="mt-1 text-sm text-[color:var(--muted)]">Апельсин · лимон · бергамот</p><div class="mt-3 text-sm text-white/90">Крепость: ●●○○○</div></article>
+        <article class="card rounded-2xl p-5"><h3 class="font-semibold">Spiced Berry</h3><p class="mt-1 text-sm text-[color:var(--muted)]">Ежевика · кардамон · корица</p><div class="mt-3 text-sm text-white/90">Крепость: ●●●○○</div></article>
+        <article class="card rounded-2xl p-5"><h3 class="font-semibold">Minty Mango</h3><p class="mt-1 text-sm text-[color:var(--muted)]">Манго · мята · лёд</p><div class="mt-3 text-sm text-white/90">Крепость: ●●○○○</div></article>
+        <article class="card rounded-2xl p-5"><h3 class="font-semibold">Orient Night</h3><p class="mt-1 text-sm text-[color:var(--muted)]">Финик · ваниль · орех</p><div class="mt-3 text-sm text-white/90">Крепость: ●●●●○</div></article>
+      </div>
+      <div class="card rounded-2xl p-6">
+        <h3 class="serif text-2xl">Соберите свой микс</h3>
+        <div class="mt-4 grid gap-3">
+          <label class="text-sm text-white/80">Основа
+            <select id="base" class="mt-1 w-full rounded-xl border border-white/10 bg-[#0E0F14] px-3 py-2">
+              <option value="light">Лёгкая (фрукты)</option>
+              <option value="medium">Средняя (ягоды)</option>
+              <option value="strong">Крепкая (специи)</option>
+            </select>
+          </label>
+          <label class="text-sm text-white/80">Акценты (до 2-х)
+            <select id="notes" multiple class="mt-1 w-full rounded-xl border border-white/10 bg-[#0E0F14] px-3 py-2 h-28">
+              <option value="mint">Мята</option>
+              <option value="citrus">Цитрус</option>
+              <option value="berry">Ягоды</option>
+              <option value="spice">Специи</option>
+              <option value="vanilla">Ваниль</option>
+              <option value="ice">Лёд</option>
+            </select>
+          </label>
+          <div class="mt-2 rounded-xl bg-black/30 p-4 text-sm">
+            <div id="strength">Крепость: ●●○○○</div>
+            <div id="price" class="mt-1">Ориентировочно: 1400–1800 ₽</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Events (with FIFA & others images inserted) -->
+  <section id="events" class="mx-auto max-w-7xl px-4 snap-item">
+    <div class="md:flex md:items-end md:justify-between reveal">
+      <h2 class="serif text-4xl">Афиша</h2>
+      <a href="#booking" class="hidden rounded-xl border border-white/15 px-4 py-2 font-semibold md:block ripple">Забронировать на событие</a>
+    </div>
+    <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 reveal">
+      <article class="card overflow-hidden rounded-2xl">
+        <a href="#event-deep-chill" class="block">
+          <img src="https://images.unsplash.com/photo-1526470608268-f674ce90ebd4?q=80&w=1400&auto=format&fit=crop" alt="DJ set" class="h-48 w-full object-cover"/>
+          <div class="p-5">
+            <div class="text-sm text-white/70">Суббота, 21:00</div>
+            <h3 class="mt-1 text-xl font-semibold">DJ Set: Deep & Chill</h3>
+            <p class="mt-2 text-[color:var(--muted)]">Уютный вайб, мягкий бас и атмосферные световые сцены.</p>
+          </div>
+        </a>
+      </article>
+      <article class="card overflow-hidden rounded-2xl">
+        <a href="#event-fifa-night" class="block">
+          <img src="https://images.unsplash.com/photo-1471295253337-3ceaaedca402?q=80&w=1400&auto=format&fit=crop" alt="FIFA night" class="h-48 w-full object-cover"/>
+          <div class="p-5">
+            <div class="text-sm text-white/70">Пятница, 20:00</div>
+            <h3 class="mt-1 text-xl font-semibold">FIFA Night</h3>
+            <p class="mt-2 text-[color:var(--muted)]">Турнир на большом экране. Приз — фирменный микс.</p>
+          </div>
+        </a>
+      </article>
+      <article class="card overflow-hidden rounded-2xl">
+        <a href="#event-acoustic" class="block">
+          <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=1400&auto=format&fit=crop" alt="Acoustic" class="h-48 w-full object-cover"/>
+          <div class="p-5">
+            <div class="text-sm text-white/70">Воскресенье, 19:00</div>
+            <h3 class="mt-1 text-xl font-semibold">Acoustic Sessions</h3>
+            <p class="mt-2 text-[color:var(--muted)]">Тёплые каверы и камерная атмосфера.</p>
+          </div>
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <!-- Gallery — horizontal carousel -->
+  <section id="gallery" class="mx-auto max-w-7xl px-4 snap-item">
+    <div class="reveal">
+      <h2 class="serif text-4xl">Галерея</h2>
+      <p class="mt-2 text-[color:var(--muted)]">Свайпайте по горизонтали. Клик — полноэкранный просмотр и собственная страница кадра.</p>
+      <div id="galleryRail" class="mt-6 flex gap-4 overflow-x-auto h-scroll pb-4">
+        <!-- Галерея наполняется скриптом ниже -->
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="mx-auto max-w-7xl px-4 snap-item">
+    <div class="grid items-center gap-8 md:grid-cols-2 reveal">
+      <div>
+        <h2 class="serif text-4xl">О HOOOKA</h2>
+        <p class="mt-4 text-[color:var(--muted)]">Мы за честный вкус, грамотный жар и ненавязчивый сервис. Команда мастеров подберёт идеальный баланс, а кухня и музыка дополнят настроение. Бесплатный Wi‑Fi, розетки у каждого стола, отдельные комнаты для компаний.</p>
+        <ul class="mt-4 grid gap-2 text-white/90">
+          <li>• Смена чаши бесплатно в течение 60 минут</li>
+          <li>• В день рождения — фирменный десерт</li>
+          <li>• Кэшбэк 7% постоянным гостям</li>
+        </ul>
+      </div>
+      <div class="card rounded-2xl p-6">
+        <h3 class="serif text-2xl">Отзывы</h3>
+        <div class="mt-4 space-y-4">
+          <figure class="rounded-xl bg-black/30 p-4">
+            <blockquote>«Лучший цитрус в городе. Музыка — супер!»</blockquote>
+            <figcaption class="mt-2 text-sm text-white/70">Антон, Google</figcaption>
+          </figure>
+          <figure class="rounded-xl bg-black/30 p-4">
+            <blockquote>«Акустический вечер — чистая магия. Вернёмся!»</blockquote>
+            <figcaption class="mt-2 text-sm text-white/70">Мария, 2GIS</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking & Contacts with fixed Yandex map coord -->
+  <section id="booking" class="mx-auto max-w-7xl px-4 snap-item">
+    <div class="grid items-start gap-8 md:grid-cols-2 reveal">
+      <div>
+        <h2 class="serif text-4xl">Бронирование</h2>
+        <p class="mt-2 text-[color:var(--muted)]">Выберите дату и время — мы подтвердим бронь в мессенджер. Без звонка.</p>
+        <form id="reserveForm" action="https://formspree.io/f/xbldjzrg" method="POST" class="mt-6 space-y-4">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="text-sm text-white/80">Имя*
+              <input required name="name" class="mt-1 w-full rounded-xl border border-white/10 bg-[#0E0F14] px-3 py-2"/>
+            </label>
+            <label class="text-sm text-white/80">Телефон*
+              <input required name="phone" placeholder="+7 (___) ___‑__‑__" class="mt-1 w-full rounded-xl border border-white/10 bg-[#0E0F14] px-3 py-2"/>
+            </label>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-3">
+            <label class="text-sm text-white/80">Дата*
+              <input required type="date" name="date" class="mt-1 w-full rounded-xl border border-white/10 bg-[#0E0F14] px-3 py-2"/>
+            </label>
+            <label class="text-sm text-white/80">Время*
+              <input required type="time" name="time" class="mt-1 w-full rounded-xl border border-white/10 bg-[#0E0F14] px-3 py-2"/>
+            </label>
+            <label class="text-sm text-white/80">Гостей
+              <input type="number" name="guests" value="2" min="1" max="12" class="mt-1 w-full rounded-xl border border-white/10 bg-[#0E0F14] px-3 py-2"/>
+            </label>
+          </div>
+          <label class="text-sm text-white/80">Пожелания
+            <textarea name="note" rows="3" class="mt-1 w-full rounded-xl border border-white/10 bg-[#0E0F14] px-3 py-2" placeholder="Тихий стол / розетка / экран для PS и т.д."></textarea>
+          </label>
+          <div class="flex items-center justify-between">
+            <div class="text-sm text-white/60">Нажимая «Забронировать», вы соглашаетесь с политикой конфиденциальности.</div>
+            <button class="rounded-xl bg-[color:var(--brand)] px-6 py-3 font-semibold text-ink hover:opacity-90 ripple">Забронировать</button>
+          </div>
+        </form>
+        <div id="reserveSuccess" class="mt-4 hidden rounded-xl bg-emerald-500/10 p-3 text-emerald-300">Спасибо! Мы свяжемся с вами в ближайшее время.</div>
+      </div>
+      <div class="card rounded-2xl p-6">
+        <h3 class="serif text-2xl">Контакты</h3>
+        <div class="mt-4 grid gap-3 text-white/90">
+          <div>ул. Центральная, 25, Москва</div>
+          <a href="tel:+74951234567" class="hover:text-[color:var(--brand)]">+7 (495) 123‑45‑67</a>
+          <div class="flex flex-wrap gap-3">
+            <a class="rounded-xl border border-white/15 px-3 py-2 hover:bg-white/5" target="_blank" href="https://t.me/hoooka">Telegram</a>
+            <a class="rounded-xl border border-white/15 px-3 py-2 hover:bg-white/5" target="_blank" href="https://wa.me/70000000000">WhatsApp</a>
+            <a class="rounded-xl border border-white/15 px-3 py-2 hover:bg-white/5" target="_blank" href="https://yandex.ru/maps/?pt=37.617635,55.755814&z=15&l=map">Открыть в Яндекс.Картах</a>
+          </div>
+          <!-- Встроенная Яндекс карта с координатами центра Москвы -->
+          <iframe class="mt-4 h-72 w-full rounded-xl" src="https://yandex.ru/map-widget/v1/?um=constructor%3A&ll=37.617635%2C55.755814&z=15&pt=37.617635,55.755814,pm2rdm" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Карта HOOOKA"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="mt-24 border-t border-white/10">
+    <div class="mx-auto max-w-7xl px-4 py-10">
+      <div class="md:flex md:items-center md:justify-between">
+        <div class="flex items-center gap-3">
+          <svg class="h-8 w-8 logo-shine" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs><linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#FF6A13"/><stop offset="1" stop-color="#FFB37F"/></linearGradient></defs>
+            <circle cx="32" cy="32" r="30" fill="#15161B" stroke="url(#g2)" stroke-width="2"/>
+            <path d="M20 44c10-2 14-9 14-16 0-7-4-12-14-14 8-2 24 2 24 14s-16 16-24 16z" fill="url(#g2)"/>
+          </svg>
+          <div class="serif text-2xl">HOOOKA</div>
+        </div>
+        <div class="mt-6 text-sm text-white/50 md:mt-0">© 2025 HOOOKA. Все права защищены.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox / Detail modal -->
+  <div id="lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 p-4">
+    <button id="closeLightbox" class="absolute right-4 top-4 rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-sm">Закрыть</button>
+    <div class="relative w-full max-w-5xl">
+      <img id="lightboxImg" src="" alt="" class="w-full rounded-2xl object-contain"/>
+      <div class="mt-3 flex items-center justify-between text-sm text-white/80">
+        <div id="lightboxCaption"></div>
+        <div class="flex gap-2">
+          <a id="openAsPage" class="rounded-xl border border-white/15 px-3 py-2 hover:bg-white/5" href="#" target="_self">Открыть как страницу</a>
+          <a id="downloadImg" class="rounded-xl border border-white/15 px-3 py-2 hover:bg-white/5" href="#" download>Скачать</a>
+        </div>
+      </div>
+      <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center">
+        <button id="prevImg" class="pointer-events-auto -ml-3 rounded-full bg-white/10 p-3">‹</button>
+      </div>
+      <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center">
+        <button id="nextImg" class="pointer-events-auto -mr-3 rounded-full bg-white/10 p-3">›</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Reveal on scroll ----------
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in-view'); io.unobserve(e.target);} });
+    }, {threshold:.18});
+    revealEls.forEach(el=> io.observe(el));
+
+    // ---------- Parallax ----------
+    const pxEls = document.querySelectorAll('[data-parallax]');
+    window.addEventListener('scroll', ()=>{
+      const y = window.scrollY; const h = window.innerHeight;
+      pxEls.forEach(el=>{ const k = parseFloat(el.getAttribute('data-parallax'))||0.1; el.style.transform = `translateY(${y*k}px)`; });
+    }, {passive:true});
+
+    // ---------- Ripple on click ----------
+    function attachRipples(){
+      document.querySelectorAll('.ripple').forEach(btn=>{
+        btn.addEventListener('click', function(ev){
+          const r = this.getBoundingClientRect();
+          const x = ev.clientX - r.left; const y = ev.clientY - r.top;
+          this.style.setProperty('--rx', x+'px');
+          this.style.setProperty('--ry', y+'px');
+          this.classList.remove('active'); void this.offsetWidth; this.classList.add('active');
+          this.style.setProperty('--r', '360px');
+          const s = document.createElement('style'); s.textContent = `.ripple.active:after{ left: var(--rx); top: var(--ry); }`; document.head.appendChild(s);
+          setTimeout(()=> s.remove(), 650);
+        });
+      });
+    }
+    attachRipples();
+
+    // ---------- Floating ember follows pointer ----------
+    const ember = document.getElementById('ember');
+    let ex = window.innerWidth/2, ey = window.innerHeight/2, tx = ex, ty = ey;
+    function loop(){ ex += (tx-ex)*0.08; ey += (ty-ey)*0.08; ember.style.transform = `translate(${ex}px, ${ey}px)`; requestAnimationFrame(loop); }
+    loop();
+    window.addEventListener('pointermove', (e)=>{ tx = e.clientX + (Math.random()-0.5)*6; ty = e.clientY + (Math.random()-0.5)*6; });
+    window.addEventListener('scroll', ()=>{ ty += window.scrollY*0.002; }, {passive:true});
+
+    // ---------- Flavor builder logic ----------
+    const base = document.getElementById('base');
+    const notes = document.getElementById('notes');
+    const strength = document.getElementById('strength');
+    const price = document.getElementById('price');
+    function updateMix(){
+      const b = base?.value; const selected = Array.from(notes?.selectedOptions||[]).map(o=>o.value);
+      let s = 2; if(b==='medium') s=3; if(b==='strong') s=4; s=Math.min(5, s + Math.min(2, selected.length));
+      const view = Array.from({length:5}, (_,i)=> i<s ? '●':'○').join('');
+      if (strength) strength.textContent = `Крепость: ${view}`;
+      const min = 1200 + s*80; const max = 1600 + s*100 + selected.length*60; if (price) price.textContent = `Ориентировочно: ${min}–${max} ₽`;
+    }
+    base?.addEventListener('change', updateMix); notes?.addEventListener('change', updateMix); updateMix();
+
+    // ---------- Events deep-links ----------
+    function handleHash(){
+      const id = location.hash.replace('#',''); if(!id) return;
+      if (id.startsWith('event-')) { document.querySelector('#events')?.scrollIntoView({behavior:'smooth'}); }
+      const idx = photos.findIndex(p=>p.id===id); if (idx>=0) openPhoto(idx);
+    }
+    window.addEventListener('hashchange', handleHash);
+
+    // ---------- Gallery data (horizontal) ----------
+    const photos = [
+      { id:'photo-1', src:'https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1800&auto=format&fit=crop', alt:'Интерьер — мягкий свет', caption:'Интерьер — мягкий свет' },
+      { id:'photo-2', src:'https://images.unsplash.com/photo-1501612780327-45045538702b?q=80&w=1800&auto=format&fit=crop', alt:'Зал — вечерний вайб', caption:'Зал — вечерний вайб' },
+      { id:'photo-3', src:'https://images.unsplash.com/photo-1518977676601-b53f82aba655?q=80&w=1800&auto=format&fit=crop', alt:'Детали — подача', caption:'Детали — подача' },
+      { id:'photo-4', src:'https://images.unsplash.com/photo-1470338950318-40320a722782?q=80&w=1800&auto=format&fit=crop', alt:'Бар — неон', caption:'Бар — неон' },
+      { id:'photo-5', src:'https://images.unsplash.com/photo-1471295253337-3ceaaedca402?q=80&w=1800&auto=format&fit=crop', alt:'FIFA — матч на большом экране', caption:'FIFA — матч на большом экране' },
+      { id:'photo-6', src:'https://images.unsplash.com/photo-1520975954732-35dd222996f2?q=80&w=1800&auto=format&fit=crop', alt:'Игровая зона — геймпады', caption:'Игровая зона — геймпады' },
+      { id:'photo-7', src:'https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=1800&auto=format&fit=crop', alt:'Акустика — живой звук', caption:'Акустика — живой звук' },
+      { id:'photo-8', src:'https://images.unsplash.com/photo-1526470608268-f674ce90ebd4?q=80&w=1800&auto=format&fit=crop', alt:'DJ — Deep & Chill', caption:'DJ — Deep & Chill' }
+    ];
+    const rail = document.getElementById('galleryRail');
+    if (rail) {
+      photos.forEach(p=>{
+        const a = document.createElement('a'); a.href = `#${p.id}`; a.className = 'h-card min-w-[72%] sm:min-w-[46%] md:min-w-[32%] lg:min-w-[24%]';
+        a.innerHTML = `<div class="card overflow-hidden rounded-2xl"><img class="h-56 w-full object-cover" src="${p.src}" alt="${p.alt}"/><div class='p-4 text-sm text-white/80'>${p.caption}</div></div>`;
+        rail.appendChild(a);
+      });
+    }
+
+    // ---------- Lightbox ----------
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const closeLightbox = document.getElementById('closeLightbox');
+    const prevBtn = document.getElementById('prevImg');
+    const nextBtn = document.getElementById('nextImg');
+    const openAsPage = document.getElementById('openAsPage');
+    const downloadImg = document.getElementById('downloadImg');
+    let currentIndex = 0;
+    function openPhoto(idx){ currentIndex=(idx+photos.length)%photos.length; const p=photos[currentIndex]; lightboxImg.src=p.src; lightboxImg.alt=p.alt; lightboxCaption.textContent=p.caption; openAsPage.href=`#${p.id}`; downloadImg.href=p.src; lightbox.classList.remove('hidden'); document.body.classList.add('modal-open'); }
+    function closePhoto(){ lightbox.classList.add('hidden'); document.body.classList.remove('modal-open'); }
+    function navPhoto(d){ openPhoto(currentIndex+d); }
+    prevBtn?.addEventListener('click', ()=> navPhoto(-1)); nextBtn?.addEventListener('click', ()=> navPhoto(1));
+    closeLightbox?.addEventListener('click', closePhoto); lightbox?.addEventListener('click', (e)=>{ if (e.target===lightbox) closePhoto(); });
+
+    // Open by hash on initial load
+    if (location.hash) handleHash();
+  </script>
+
+  <!-- SEO: schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BarOrPub",
+    "name": "HOOOKA",
+    "address": {"@type":"PostalAddress","streetAddress":"ул. Центральная, 25","addressLocality":"Москва","addressCountry":"RU"},
+    "telephone": "+7-495-123-45-67",
+    "image": "https://images.unsplash.com/photo-1603398749948-07c5d9983b31",
+    "servesCuisine": ["Европейская","Восточная"],
+    "url": "https://pushka-pushka.github.io/hoooka/",
+    "sameAs": ["https://t.me/hoooka", "https://instagram.com/hoooka"],
+    "priceRange": "₽₽",
+    "acceptsReservations": "True"
+  }
+  </script>
+</body>
+</html>
